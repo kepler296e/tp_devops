@@ -20,7 +20,7 @@ Adivinar si una imagen aleatoria fue generada por IA o no.
 - **Repositorio en GitHub** - https://github.com/kepler296e/tp_devops
 - **Imagen en Docker Hub** - https://hub.docker.com/repository/docker/kepler296e/tp_devops
 - **Dashboard en New Relic** - https://one.newrelic.com/nr1-core/apm/overview/ODA4NjY4NHxBUE18QVBQTElDQVRJT058MTAyMzExNDc0Mg?account=8086684
-
+- **Dashboard en Render** - https://dashboard.render.com/web/srv-d87o0jj7uimc73anhkf0
 
 ## Cumplimiento de las cosignas
 
@@ -38,3 +38,6 @@ Adivinar si una imagen aleatoria fue generada por IA o no.
 ### Monitoreo
 - [x] **APM / Trazas (1 pt):** Se integró el agente de New Relic a nivel de infraestructura para evitar ensuciar el código ('newrelic-admin').
 - [x] **Dashboard (1.5 pts):** Panel visual creado en la plataforma para observar métricas de la API.
+
+### Comentarios
+- Cambié la API Key de New Relic, porque al hacer el repo de GitHub público, había quedado expuesta en un commit viejo.
