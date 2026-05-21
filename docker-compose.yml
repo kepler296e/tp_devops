@@ -9,4 +9,4 @@ services:
       - "8000:8000"
     environment:
       - NEW_RELIC_LICENSE_KEY=1c7fc6ecec8aa6eebbeea74ff302048b28cdNRAL
-      - NEW_RELIC_APP_NAME=ai-game-api
+      - NEW_RELIC_APP_NAME=tp_devops
