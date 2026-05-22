@@ -7,10 +7,12 @@ app = FastAPI(title="AI Image Guesser API")
 
 # 1. Base de datos "Fake"
 IMAGES = [
-    {"id": 1, "url": "https://picsum.photos/id/10/200/300", "is_ai": False},
-    {"id": 2, "url": "https://picsum.photos/id/20/200/300", "is_ai": True},
-    {"id": 3, "url": "https://picsum.photos/id/30/200/300", "is_ai": False},
-    {"id": 4, "url": "https://picsum.photos/id/40/200/300", "is_ai": True},
+    {"id": 1, "url": "https://pbs.twimg.com/media/HGddzvhWQAAJZu6?format=jpg&name=large", "is_ai": False},
+    {"id": 2, "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Siam_lilacpoint.jpg/960px-Siam_lilacpoint.jpg", "is_ai": False},
+    {"id": 3, "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/WilderBuildingSummerSolstice.jpg/960px-WilderBuildingSummerSolstice.jpg", "is_ai": False},
+    {"id": 4, "url": "https://pbs.twimg.com/media/HFC4fMHaUAAqHpC?format=jpg&name=large", "is_ai": True},
+    {"id": 5, "url": "https://pbs.twimg.com/media/HFC4fMHaoAAPS4L?format=jpg&name=large", "is_ai": True},
+    {"id": 6, "url": "https://pbs.twimg.com/media/HF9toVuWYAAzzdO?format=jpg&name=4096x4096", "is_ai": True},
 ]
 
 # Modelo para validar lo que manda el usuario
