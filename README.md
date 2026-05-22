@@ -44,3 +44,15 @@ Adivinar si una imagen aleatoria fue generada por IA o no.
 
 ### Comentarios
 - Cambié la API Key de New Relic, porque al hacer el repo de GitHub público, había quedado expuesta en un commit viejo.
+
+## Cultura DevOps
+
+### Las Tres Vías (The Three Ways) aplicadas al TP
+- **Primera Vía (Flujo):** Orientada a mover código de desarrollo a producción de forma rápida y segura. Implementado mediante el pipeline de CI/CD, asegurando de que la aplicación pase por filtros de compilación y pruebas; evitando así pasar defectos a la etapa de producción.
+- **Segunda Vía (Feedback):** Orientada a enterarse rápido de los problemas, lo que se conoce como "Shift Left". Implementado con la alerta rápida de fallos en Pull Requests (Github Actions con `pytest`) y el sistema de monitoreo en la nube (New Relic) en caso de que algún error llegue a producción.
+- **Tercera Vía (Aprendizaje Continuo):** Orientada a una cultura "blameless" (sin culpas) y a la experimentación. Los errores en desarrollo o producción son tomados como oportunidades de mejora del sistema de CI/CD agregando nuevos tests para que no vuelvan a ocurrir.
+
+### Andon Cord y manejo de fallas
+El concepto de **Andon Cord** significa darle acceso a todo el equipo para detener la cadena de desarrollo si hay una falla de calidad. 
+- **En Integración Continua (CI):** Si una Pull Request rompe el código, las Github Actions automáticamente bloquean el Merge a la rama principal simulando el haber tirado del Andon Cord. Nadie puede seguir integrando cambios hasta no enviar nuevas correcciones (commits) a dicha PR.
+- **En Despliegue Continuo (CD - Falla en etapa de Producción):** Si la API se llega a desplegar en Render con errores no controlados, se produce un escenario tipo "Stop the line". Se le dará máxima prioridad a arreglar la falla, y esto se puede solucionar de forma rápida con un **Rollback**, realizando un `git revert` del último commit y pusheándolo; nuestro pipeline interpretará eso como nuevo código a compilar y nos desplegará rápidamente la versión anterior limpia de nuestra API, pisando el código roto en producción.
