@@ -3,6 +3,9 @@
 ## Tema
 Adivinar si una imagen aleatoria fue generada por IA o no.
 
+<img src="https://images.newscientist.com/wp-content/uploads/2024/08/28144522/SEI_217242335.jpg" width="300"/>
+<img src="https://www.arthistoryproject.com/site/assets/files/6048/claude_monet-obelisk-art-history.jpg" width="300"/>
+
 ## Endpoints
 - **GET /api/next** - Devuelve una imagen aleatoria para adivinar.
 - **POST /api/guess** - Recibe una respuesta del usuario y devuelve si es correcta o no.
