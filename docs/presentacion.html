@@ -39,7 +39,14 @@
         <h1>TP DevOps</h1>
         <h3>Integración, Despliegue y Monitoreo</h3>
         <p>
-          <small>Aplicación: Adivinar IA vs Realidad</small>
+          <small>Aplicación: ¿Imagen real o IA?</small>
+        </p>
+        <p
+          style="font-size: 0.6em; margin-top: 40px; text-align: left; display: inline-block; border-left: 2px solid white; padding-left: 20px;">
+          <b>Alumno:</b> Nazareno Amidolare<br>
+          <b>Profesor:</b> Lucas Bonanni<br>
+          <b>Materia:</b> DevOps<br>
+          <b>Fecha de entrega:</b> 21 de Mayo de 2026
         </p>
         <p style="font-size: 0.6em; margin-top: 40px; text-align: left; display: inline-block; border-left: 2px solid white; padding-left: 20px;">
           <b>Alumno:</b> Nazareno Amidolare<br>
@@ -72,82 +79,157 @@
         </ul>
       </section>
 
+      <!-- Slide Arquitectura -->
+      <section>
+        <h2>Arquitectura</h2>
+
+        <div
+          style="display: flex; flex-direction: column; align-items: center; gap: 15px; font-size: 0.65em; margin-top: 30px;">
+
+          <div style="display: flex; justify-content: center; align-items: center; width: 100%; gap: 10px;">
+            <div style="background: #222; border: 2px solid #58a6ff; padding: 15px; border-radius: 8px; width: 30%;">
+              <h4 style="margin: 0; color: #58a6ff;">1. GitHub</h4>
+              <p style="margin: 5px 0 0 0; font-size: 0.8em; line-height: 1.2;">API Python FastAPI</p>
+            </div>
+
+            <div style="width: 15%; text-align: center; color: #aaa;">
+              ➡️<br><small>PR a main</small>
+            </div>
+
+            <div style="background: #222; border: 2px solid #17ff2e; padding: 15px; border-radius: 8px; width: 30%;">
+              <h4 style="margin: 0; color: #17ff2e;">2. CI</h4>
+              <p style="margin: 5px 0 0 0; font-size: 0.8em; line-height: 1.2;">Tests con Pytest</p>
+            </div>
+
+            <div style="width: 15%; text-align: center; color: #aaa;">
+              ➡️<br><small>Push a main</small>
+            </div>
+
+            <div style="background: #222; border: 2px solid #f0a30a; padding: 15px; border-radius: 8px; width: 30%;">
+              <h4 style="margin: 0; color: #f0a30a;">3. CD</h4>
+              <p style="margin: 5px 0 0 0; font-size: 0.8em; line-height: 1.2;">Build y Push Docker</p>
+            </div>
+          </div>
+
+          <div style="height: 30px; border-left: 2px dashed #aaa; margin-left: 80%;"></div>
+
+          <div
+            style="display: flex; justify-content: center; align-items: center; width: 100%; gap: 10px; flex-direction: row-reverse;">
+
+            <div style="background: #222; border: 2px solid #0db7ed; padding: 15px; border-radius: 8px; width: 30%;">
+              <h4 style="margin: 0; color: #0db7ed;">4. Docker Hub</h4>
+              <p style="margin: 5px 0 0 0; font-size: 0.8em; line-height: 1.2;">Registro de Imagen</p>
+            </div>
+
+            <div style="width: 15%; text-align: center; color: #aaa;">
+              ⬅️<br><small>Webhook</small>
+            </div>
+
+            <div style="background: #222; border: 2px solid #e91e63; padding: 15px; border-radius: 8px; width: 30%;">
+              <h4 style="margin: 0; color: #e91e63;">5. Render</h4>
+              <p style="margin: 5px 0 0 0; font-size: 0.8em; line-height: 1.2;">Hosting API</p>
+            </div>
+
+            <div style="width: 15%; text-align: center; color: #aaa;">
+              ⬅️<br><small>Métricas</small>
+            </div>
+
+            <div style="background: #222; border: 2px solid #00bcd4; padding: 15px; border-radius: 8px; width: 30%;">
+              <h4 style="margin: 0; color: #00bcd4;">6. New Relic</h4>
+              <p style="margin: 5px 0 0 0; font-size: 0.8em; line-height: 1.2;">Monitoreo</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Slide 4: Docker -->
       <section>
-        <section>
-          <h2>Cultura DevOps: Docker <span class="success">✓</span></h2>
-          <ul>
-            <li><b>Multi-stage build:</b> Etapa `builder` (instala dependencias) y `runner` (ejecución limpia).</li>
-            <li><b>Peso y Seguridad:</b> Evitamos que el caché y las herramientas de compilación vayan a producción.
-            </li>
-            <li><b>Buenas prácticas:</b> Usuario no root (`appuser`) y optimización de capas.</li>
-            <li><b>Docker Compose:</b> Inyección de variables de entorno (ej. claves de New Relic).</li>
-          </ul>
-        </section>
+        <h2>Cultura DevOps: Docker <span class="success">✓</span></h2>
+        <ul>
+          <li><b>Multi-stage build:</b> Etapa `builder` (instala dependencias) y `runner` (ejecución limpia).</li>
+          <li><b>Peso y Seguridad:</b> Evitamos que el caché y las herramientas de compilación vayan a producción.
+          </li>
+          <li><b>Buenas prácticas:</b> Usuario no root (`appuser`) y optimización de capas.</li>
+          <li><b>Docker Compose:</b> Inyección de variables de entorno (ej. claves de New Relic).</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Dockerfile Multi-stage</h2>
+        <img src="dockerfile.png" alt="Dockerfile"
+          style="max-height: 450px; border: 4px solid #333; border-radius: 8px;" />
       </section>
 
       <!-- Slide 4: CI / CD -->
       <section>
-        <section>
-          <h2>Integración Continua (CI) <span class="success">✓</span></h2>
-          <p>Workflow: <code>ci.yml</code> en GitHub Actions</p>
-          <ul>
-            <li>Ejecución automática en cada <b>Pull Request</b> a <code>main</code>.</li>
-            <li>Corre validaciones estáticas e instala el entorno.</li>
-            <li>Ejecuta suite de <b>tests automáticos</b> con <code>pytest</code>.</li>
-            <li>Protege la rama bloqueando merges si fallan los tests (Andon Cord automatizado).</li>
-          </ul>
-        </section>
-        <section>
-          <h2>Despliegue Continuo (CD) <span class="success">✓</span></h2>
-          <p>Workflow: <code>cd.yml</code> en GitHub Actions</p>
-          <ul>
-            <li>Corre automáticamente en cada push/merge a <code>main</code>.</li>
-            <li>Hace <b>build</b> de la imagen Docker.</li>
-            <li><b>Publica</b> la imagen etiquetada en Docker Hub asociada a su commit.</li>
-            <li><b>Automatiza el despliegue</b> disparando un webhook hacia Render.</li>
-          </ul>
-        </section>
+        <h2>Integración Continua (CI) <span class="success">✓</span></h2>
+        <p>Workflow: <code>ci.yml</code> en GitHub Actions</p>
+        <ul>
+          <li>Ejecución automática en cada <b>Pull Request</b> a <code>main</code>.</li>
+          <li>Corre validaciones estáticas e instala el entorno.</li>
+          <li>Ejecuta suite de <b>tests automáticos</b> con <code>pytest</code>.</li>
+          <li>Protege la rama bloqueando merges si fallan los tests (Andon Cord automatizado).</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Ejecución de CI</h2>
+        <img src="ci.png" alt="CI Workflow" style="max-height: 450px; border: 4px solid #333; border-radius: 8px;" />
+      </section>
+      <section>
+        <h2>Pull Request a main</h2>
+        <img src="pr_dev_main.png" alt="Pull Request a main"
+          style="max-height: 450px; border: 4px solid #333; border-radius: 8px;" />
+      </section>
+      <section>
+        <h2>Despliegue Continuo (CD) <span class="success">✓</span></h2>
+        <p>Workflow: <code>cd.yml</code> en GitHub Actions</p>
+        <ul>
+          <li>Corre automáticamente en cada push/merge a <code>main</code>.</li>
+          <li>Hace <b>build</b> de la imagen Docker.</li>
+          <li><b>Publica</b> la imagen etiquetada en Docker Hub asociada a su commit.</li>
+          <li><b>Automatiza el despliegue</b> disparando un webhook hacia Render.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Ejecución de CD</h2>
+        <img src="cd.png" alt="CD Workflow" style="max-height: 450px; border: 4px solid #333; border-radius: 8px;" />
       </section>
 
       <!-- Slide 5: Monitoreo -->
       <section>
-        <section>
-          <h2>Observabilidad y Monitoreo <span class="success">✓</span></h2>
-          <ul>
-            <li><b>Integración no invasiva:</b> Se configuró el agente de New Relic a nivel de infraestructura usando
-              <code>newrelic-admin</code> para no ensuciar el código.
-            </li>
-            <li><b>APM y Trazas:</b> Profiling en tiempo real del desempeño de FastAPI y la infraestructura.</li>
-            <li><b>Dashboards:</b> Paneles visuales configurados en New Relic para revisar métricas, hits y tiempo de
-              respuesta de los endpoints.</li>
-          </ul>
-        </section>
-
-        <!-- Slides anidados para las capturas -->
-        <section>
-          <h2>Dashboard de Throughput (Hits)</h2>
-          <p>Recepción de peticiones en la API detectadas por New Relic.</p>
-          <img src="newrelic_summary.png" alt="Throughput"
-            style="max-height: 450px; border: 4px solid #333; border-radius: 8px;" />
-        </section>
-
-        <section>
-          <h2>APM y Trazas</h2>
-          <p>Desglose del tiempo de procesamiento interno de FastAPI.</p>
-          <img src="newrelic_traces.png" alt="Trazas APM"
-            style="max-height: 450px; border: 4px solid #333; border-radius: 8px;" />
-        </section>
-
-        <section>
-          <h2>Manejo de Errores e Interrupciones</h2>
-          <p>Simulación mediante <code>/api/error</code> para probar nuestra observabilidad.</p>
-          <img src="newrelic_transactions.png" alt="Errores detectados"
-            style="max-height: 450px; border: 4px solid #333; border-radius: 8px;" />
-        </section>
+        <h2>Observabilidad y Monitoreo <span class="success">✓</span></h2>
+        <ul>
+          <li><b>Integración no invasiva:</b> Se configuró el agente de New Relic a nivel de infraestructura usando
+            <code>newrelic-admin</code> para no ensuciar el código.
+          </li>
+          <li><b>APM y Trazas:</b> Profiling en tiempo real del desempeño de FastAPI y la infraestructura.</li>
+          <li><b>Dashboards:</b> Paneles visuales configurados en New Relic para revisar métricas, hits y tiempo de
+            respuesta de los endpoints.</li>
+        </ul>
       </section>
 
-      <!-- Slide 6: Cierre y Links -->
+      <!-- Slides anidados para las capturas -->
+      <section>
+        <h2>Dashboard de Throughput (Hits)</h2>
+        <p>Recepción de peticiones en la API detectadas por New Relic.</p>
+        <img src="newrelic_summary.png" alt="Throughput"
+          style="max-height: 450px; border: 4px solid #333; border-radius: 8px;" />
+      </section>
+
+      <section>
+        <h2>APM y Trazas</h2>
+        <p>Desglose del tiempo de procesamiento interno.</p>
+        <img src="newrelic_traces.png" alt="Trazas APM"
+          style="max-height: 450px; border: 4px solid #333; border-radius: 8px;" />
+      </section>
+
+      <section>
+        <h2>Manejo de Errores e Interrupciones</h2>
+        <p>Simulación mediante <code>/api/error</code></p>
+        <img src="newrelic_errors.png" alt="Errores detectados"
+          style="max-height: 450px; border: 4px solid #333; border-radius: 8px;" />
+      </section>
+      </section>
+
       <section>
         <h2>Deploy & Enlaces</h2>
         <ul>
@@ -164,12 +246,14 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/plugin/highlight/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script>
     Reveal.initialize({
       hash: true,
       plugins: [RevealHighlight],
       slideNumber: true
     });
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
   </script>
 </body>
 
